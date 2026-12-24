@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "suite-pythoine-component.json"
 SOURCE_MANIFEST = ROOT / "pystellation" / "SOURCE_MANIFEST.sha256"
-VERSION = "0.3.4"
+VERSION = "0.3.5"
 
 
 def _load_json_without_duplicate_keys(path: Path) -> dict:

@@ -151,6 +151,12 @@ class MainWindow(QMainWindow):
 
         self.open_button = QPushButton("Open")
         self.open_button.setProperty("role", "primary")
+        self.open_menu = QMenu(self.open_button)
+        self.open_project_action = self.open_menu.addAction("Open Project Folder…")
+        self.open_project_action.triggered.connect(self.open_project)
+        self.open_zip_action = self.open_menu.addAction("Open ZIP Archive…")
+        self.open_zip_action.triggered.connect(self.open_zip_archive)
+        self.open_button.setMenu(self.open_menu)
         self.rescan_button = QPushButton("Rescan")
         self.rescan_button.setEnabled(False)
         self.search = QLineEdit()
@@ -304,7 +310,6 @@ class MainWindow(QMainWindow):
 
         self._build_brand_menu()
 
-        self.open_button.clicked.connect(self.open_project)
         self.rescan_button.clicked.connect(self.rescan)
         self.fit_button.clicked.connect(self.scene.fit_view)
         self.reset_button.clicked.connect(self._reset_scene)
@@ -322,7 +327,7 @@ class MainWindow(QMainWindow):
 
         self.open_action = QAction("Open…", self)
         self.open_action.setShortcut(QKeySequence.Open)
-        self.open_action.triggered.connect(self.open_project)
+        self.open_action.triggered.connect(self.open_button.showMenu)
         self.addAction(self.open_action)
 
         self.mode_actions: dict[str, QAction] = {}
@@ -754,6 +759,13 @@ class MainWindow(QMainWindow):
 
     def open_project(self) -> None:
         selected = QFileDialog.getExistingDirectory(self, "Open Python project")
+        if selected:
+            self.load_project(Path(selected))
+
+    def open_zip_archive(self) -> None:
+        selected, _ = QFileDialog.getOpenFileName(
+            self, "Open ZIP archive", "", "ZIP archives (*.zip *.ZIP *.Zip *.ZiP *.ZIp *.zIP *.zIp *.ziP)"
+        )
         if selected:
             self.load_project(Path(selected))
 

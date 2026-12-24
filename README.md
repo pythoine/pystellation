@@ -14,7 +14,7 @@
 
 Pystellation is a read-only 3D source-network visualiser for Python projects, built with Python and PySide6. It statically analyses Python source with `ast` and presents files, symbols and relationships as interactive networks without importing or executing the target project.
 
-Current release: **0.3.4**
+Current release: **0.3.5**
 
 Repository: <https://github.com/pythoine/pystellation>
 

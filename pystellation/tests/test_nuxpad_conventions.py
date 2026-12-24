@@ -79,7 +79,7 @@ def test_brand_menu_contains_shortcuts_repository_and_issue_links_in_expected_se
 def test_readme_follows_public_nuxpad_style_and_requested_link_order():
     assert README.startswith('<p align="center">\n  <a href="https://github.com/pythoine/pystellation">')
     assert '# Pystellation\n\n**Python Source Visualiser**' in README
-    assert 'Current release: **0.3.4**' in README
+    assert 'Current release: **0.3.5**' in README
     assert '## What Pystellation is' in README
     assert '## Highlights' in README
     assert '## Interface' in README
