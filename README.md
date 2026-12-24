@@ -24,15 +24,7 @@ Pystellation is designed for visually exploring Python source rather than editin
 
 The analysed project remains source data only. Pystellation does not import target modules, run project code, debug it, profile it, refactor it or modify its files.
 
-<p align="center">
-  <a href="https://github.com/pythoine/pystellation">
-    <img
-      src="pystellation/assets/pystellation_screenshot.png"
-      alt="Pystellation"
-      width="600"
-    >
-  </a>
-</p>
+<p align="center"><a href="https://raw.githubusercontent.com/pythoine/pythoine.github.io/main/screenshots/pystellation/visualiser.png"><img src="https://raw.githubusercontent.com/pythoine/pythoine.github.io/main/screenshots/pystellation/visualiser.png" alt="Pystellation" width="600"/></a></p>
 
 ## Highlights
 
